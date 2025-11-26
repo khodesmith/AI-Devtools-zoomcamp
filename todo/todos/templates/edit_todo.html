@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit TODO{% endblock %}
+
+{% block content %}
+<h1>Edit TODO</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Title:</label>
+        <input type="text" name="title" value="{{ todo.title }}" required 
+               style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Description:</label>
+        <textarea name="description" 
+                  style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; height: 100px;">{{ todo.description }}</textarea>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Due Date:</label>
+        <input type="date" name="due_date" value="{{ todo.due_date|date:'Y-m-d' }}" 
+               style="padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a href="{% url 'todo_list' %}" class="btn btn-danger">Cancel</a>
+    </div>
+</form>
+
+{% endblock %}
